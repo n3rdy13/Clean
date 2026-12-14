@@ -15,19 +15,6 @@ struct RootView: View {
     }
 }
 
-struct GmailHomeView: View {
-    var body: some View {
-        NavigationStack {
-            ContentUnavailableView(
-                "Gmail cleaner",
-                systemImage: "envelope.badge",
-                description: Text("Google sign-in comes in the next build.")
-            )
-            .navigationTitle("Gmail")
-        }
-    }
-}
-
 struct PhotosHomeView: View {
     var body: some View {
         NavigationStack {
@@ -47,6 +34,10 @@ struct SettingsView: View {
             List {
                 Section("App") {
                     LabeledContent("Version", value: AppInfo.versionString)
+                    BundleIDRow()
+                }
+                Section("Google") {
+                    LabeledContent("Client ID set", value: GoogleConfig.isConfigured ? "Yes" : "No")
                 }
                 Section("Diagnostics") {
                     NavigationLink("Log") { LogView() }

@@ -3,11 +3,13 @@ import SwiftUI
 @main
 struct CleanApp: App {
     @StateObject private var log = AppLog.shared
+    @StateObject private var auth = GoogleAuth.shared
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environmentObject(log)
+                .environmentObject(auth)
                 .onAppear {
                     log.add("App launched, version \(AppInfo.versionString)")
                 }

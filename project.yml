@@ -6,8 +6,11 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.1.0"
+    MARKETING_VERSION: "0.2.0"
     CURRENT_PROJECT_VERSION: "1"
+    # Google iOS OAuth client ID without ".apps.googleusercontent.com",
+    # e.g. 123456789012-abc123def456. Not a secret for iOS clients.
+    GOOGLE_CLIENT_NUMBER: ""
 targets:
   Clean:
     type: application
@@ -24,6 +27,11 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         ITSAppUsesNonExemptEncryption: false
+        GoogleClientNumber: $(GOOGLE_CLIENT_NUMBER)
+        CFBundleURLTypes:
+          - CFBundleURLName: GoogleSignIn
+            CFBundleURLSchemes:
+              - com.googleusercontent.apps.$(GOOGLE_CLIENT_NUMBER)
         NSPhotoLibraryUsageDescription: Clean scans your photo library to find duplicates, large videos, Live Photos and screenshots you can remove.
         NSPhotoLibraryAddUsageDescription: Clean saves compressed videos and still copies of Live Photos to your library.
     settings:
