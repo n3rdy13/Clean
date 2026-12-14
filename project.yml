@@ -1,0 +1,33 @@
+name: Clean
+options:
+  bundleIdPrefix: com.n3rdy13
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Clean:
+    type: application
+    platform: iOS
+    sources:
+      - path: Clean
+    info:
+      path: Clean/Info.plist
+      properties:
+        CFBundleDisplayName: Clean
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        ITSAppUsesNonExemptEncryption: false
+        NSPhotoLibraryUsageDescription: Clean scans your photo library to find duplicates, large videos, Live Photos and screenshots you can remove.
+        NSPhotoLibraryAddUsageDescription: Clean saves compressed videos and still copies of Live Photos to your library.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.n3rdy13.clean
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
